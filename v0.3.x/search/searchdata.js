@@ -7,7 +7,7 @@ var indexSectionsWithContent =
   4: "aciknsv",
   5: "c",
   6: "c",
-  7: "c"
+  7: "bcdefhpt"
 };
 
 var indexSectionNames =

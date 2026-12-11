@@ -176,8 +176,9 @@ extern "C"
  *
  * The @p delimiter character separates the value from the first attribute
  * and each subsequent attribute from the next.  Any occurrence of it in a
- * value starts the attributes, so if you do not use attributes, pass a
- * character your values never contain.
+ * value starts the attributes.  If you do not use attributes, pass @c '\0':
+ * the rest of the line after @c = is then the value, and @c attributes is
+ * always NULL.
  *
  * The caller owns the returned list and must free it with
  * canfigger_free_current_key_node_advance() (while iterating) or

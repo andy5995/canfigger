@@ -10,6 +10,7 @@ test_cases = [
   'incomplete_parse_file',
   'multiple_attributes',
   'no_trailing_newline',
+  'nul_delimiter',
   'parse_file',
   'skip_attributes',
   'unicode',

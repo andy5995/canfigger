@@ -25,6 +25,8 @@
     out part-way through parsing a line
   * bugfix: NULL dereference in canfigger_free_current_attr_str_advance() when
     memory ran out
+  * bugfix: A '\0' delimiter read past the line buffer; it now means
+    "no attributes"
   * Doxyfile: Exclude tests (remove unused structs from docs)
   * API docs: corrections; struct member docs now appear in the HTML output
 

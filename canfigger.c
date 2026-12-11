@@ -243,7 +243,9 @@ grab_str_segment(char *a, char **dest, const int c)
   while (*a == ' ' || *a == '\t')
     a++;
 
-  char *b = strchr(a, c);
+  /* A NUL delimiter means "none": strchr() would match the terminator.
+     strchr() converts c to char, so test that, not c (256 is NUL too). */
+  char *b = (char) c ? strchr(a, c) : NULL;
   if (!b)
   {
     *dest = strclone_str(a);

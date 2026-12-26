@@ -162,14 +162,15 @@ Functions</h2></td></tr>
 <div class="line">[section headers are ignored]</div>
 </div><!-- fragment --><p>The <span class="tt">=</span> sign separates the key from the value. The delimiter character (passed to <a class="el" href="#a37053197894e04e253629a9bdae52da0" title="Parse a configuration file into a linked list of key-value nodes.">canfigger_parse_file()</a>) separates the value from the first attribute, and each subsequent attribute from the next. Whitespace around the key, value and each attribute is trimmed. A UTF-8 BOM at the start of the file is silently skipped.</p>
 <p>A <code>#</code> starts a comment only at the beginning of a line; there are no inline comments, so <code>"key = value # note"</code> has the value <code>"value # note"</code>.</p>
+<p>The file must be text: parsing stops at the first NUL byte, and anything after it is ignored without an error.</p>
 <p><b>Typical usage:</b> </p><div class="fragment"><div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="#structCanfigger">Canfigger</a> *list = <a class="code hl_function" href="#a37053197894e04e253629a9bdae52da0">canfigger_parse_file</a>(<span class="stringliteral">&quot;app.conf&quot;</span>, <span class="charliteral">&#39;,&#39;</span>);</div>
 <div class="line"><span class="keywordflow">while</span> (list) {</div>
 <div class="line">  <span class="comment">// use list-&gt;key and list-&gt;value</span></div>
 <div class="line">  <a class="code hl_function" href="#af005f74a446bdbfb1d7aa252ab7d9738">canfigger_free_current_key_node_advance</a>(&amp;list);</div>
 <div class="line">}</div>
-<div class="ttc" id="acanfigger_8h_html_a37053197894e04e253629a9bdae52da0"><div class="ttname"><a href="#a37053197894e04e253629a9bdae52da0">canfigger_parse_file</a></div><div class="ttdeci">struct Canfigger * canfigger_parse_file(const char *file, const int delimiter)</div><div class="ttdoc">Parse a configuration file into a linked list of key-value nodes.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00340">canfigger.c:340</a></div></div>
-<div class="ttc" id="acanfigger_8h_html_af005f74a446bdbfb1d7aa252ab7d9738"><div class="ttname"><a href="#af005f74a446bdbfb1d7aa252ab7d9738">canfigger_free_current_key_node_advance</a></div><div class="ttdeci">void canfigger_free_current_key_node_advance(struct Canfigger **node)</div><div class="ttdoc">Free the current node and advance the list pointer to the next node.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00152">canfigger.c:152</a></div></div>
-<div class="ttc" id="acanfigger_8h_html_structCanfigger"><div class="ttname"><a href="#structCanfigger">Canfigger</a></div><div class="ttdoc">A single node in the parsed configuration linked list.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8h_source.html#l00157">canfigger.h:158</a></div></div>
+<div class="ttc" id="acanfigger_8h_html_a37053197894e04e253629a9bdae52da0"><div class="ttname"><a href="#a37053197894e04e253629a9bdae52da0">canfigger_parse_file</a></div><div class="ttdeci">struct Canfigger * canfigger_parse_file(const char *file, const int delimiter)</div><div class="ttdoc">Parse a configuration file into a linked list of key-value nodes.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00362">canfigger.c:362</a></div></div>
+<div class="ttc" id="acanfigger_8h_html_af005f74a446bdbfb1d7aa252ab7d9738"><div class="ttname"><a href="#af005f74a446bdbfb1d7aa252ab7d9738">canfigger_free_current_key_node_advance</a></div><div class="ttdeci">void canfigger_free_current_key_node_advance(struct Canfigger **node)</div><div class="ttdoc">Free the current node and advance the list pointer to the next node.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00151">canfigger.c:151</a></div></div>
+<div class="ttc" id="acanfigger_8h_html_structCanfigger"><div class="ttname"><a href="#structCanfigger">Canfigger</a></div><div class="ttdoc">A single node in the parsed configuration linked list.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8h_source.html#l00160">canfigger.h:161</a></div></div>
 </div><!-- fragment --><p><b>Windows note.</b> The path helpers return the ANSI form of a path. On a system whose active code page cannot represent the user's profile path - a non-ASCII account name, on a system not set to UTF-8 - they return NULL rather than a path that will not open. An application that ships a UTF-8 active-code-page manifest (Windows 10 1903 and later) is unaffected.</p>
 <p>Part of canfigger (<a href="https://github.com/andy5995/canfigger">https://github.com/andy5995/canfigger</a>). </p>
 
@@ -189,7 +190,7 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Internal iteration state for a node's attribute list. </p>
 <p>This struct is allocated and owned by the library. Callers should not read or modify its fields directly; use canfigger_free_current_attr_str_advance() to iterate. </p>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00136">136</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00139">139</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Data Fields</th></tr>
 <tr><td class="fieldtype">
@@ -231,7 +232,7 @@ str</td>
 <div class="textblock"><p>A single node in the parsed configuration linked list. </p>
 <p>Each node represents one key-value entry from the configuration file. Nodes are heap-allocated by canfigger_parse_file() and must be freed with canfigger_free_current_key_node_advance() or canfigger_free_list(). </p>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00157">157</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00160">160</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
 </div><table class="fieldtable">
 <tr><th colspan="3">Data Fields</th></tr>
 <tr><td class="fieldtype">
@@ -302,7 +303,7 @@ value</td>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00094">94</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00097">97</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
 
 </div>
 </div>
@@ -340,7 +341,7 @@ value</td>
 <div class="fragment"><div class="line"><span class="preprocessor">#if CANFIGGER_CHECK_VERSION_PATCH(0, 3, 3)</span></div>
 <div class="line">  <span class="keywordtype">char</span> *dir = <a class="code hl_function" href="#a41371a0a2763b70ba5e2ace76e9ef301">canfigger_state_dir</a>(<span class="stringliteral">&quot;myapp&quot;</span>);</div>
 <div class="line"><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="acanfigger_8h_html_a41371a0a2763b70ba5e2ace76e9ef301"><div class="ttname"><a href="#a41371a0a2763b70ba5e2ace76e9ef301">canfigger_state_dir</a></div><div class="ttdeci">char * canfigger_state_dir(const char *appname)</div><div class="ttdoc">Return the platform state directory for an application.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00631">canfigger.c:631</a></div></div>
+<div class="ttc" id="acanfigger_8h_html_a41371a0a2763b70ba5e2ace76e9ef301"><div class="ttname"><a href="#a41371a0a2763b70ba5e2ace76e9ef301">canfigger_state_dir</a></div><div class="ttdeci">char * canfigger_state_dir(const char *appname)</div><div class="ttdoc">Return the platform state directory for an application.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00653">canfigger.c:653</a></div></div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">maj</td><td>Required major version. </td></tr>
@@ -351,7 +352,7 @@ value</td>
 </dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00116">116</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00119">119</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
 
 </div>
 </div>
@@ -372,7 +373,7 @@ value</td>
 <p>Passed to <a class="el" href="#a636cdd18b7c2f8352b6b8524e22d671e" title="The well-known user directories, as named by the XDG user directories specification.">canfigger_user_dir()</a>. These are the visible directories in a user's home - where a program should put a screenshot, an export or a downloaded file - and are unrelated to the base directories the rest of this API deals with.</p>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00480">480</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8h_source.html#l00483">483</a> of file <a class="el" href="canfigger_8h_source.html">canfigger.h</a>.</p>
 
 </div>
 </div>
@@ -404,7 +405,7 @@ value</td>
 <dl class="section return"><dt>Returns</dt><dd>Malloc'd path string, or NULL on failure or if <code class="param">appname</code> is NULL/empty.</dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.2 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00620">620</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00642">642</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -447,7 +448,7 @@ value</td>
 <div class="line">    }</div>
 <div class="line">  }</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00570">570</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00592">592</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -472,7 +473,7 @@ value</td>
 <dl class="section return"><dt>Returns</dt><dd>Malloc'd NULL-terminated array of malloc'd strings, to be released with <a class="el" href="#a11e2e7d2d2ea5bd9432aedd8ce0b4307" title="Free an array returned by canfigger_config_dirs() or canfigger_data_dirs().">canfigger_free_dirs()</a>, or NULL on failure. The array is empty (its first element NULL) when every entry was skipped.</dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00761">761</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00783">783</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -511,7 +512,7 @@ value</td>
 <div class="line">    <a class="code hl_function" href="#ad2f138abcb4faa2ec7619cca7d2cbfde">canfigger_free_list</a>(&amp;list);</div>
 <div class="line">  }</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00581">581</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00603">603</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -542,7 +543,7 @@ value</td>
 <dl class="section return"><dt>Returns</dt><dd>Malloc'd path string, or NULL on failure or if <code class="param">appname</code> is NULL/empty.</dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00609">609</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00631">631</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -567,7 +568,7 @@ value</td>
 <dl class="section return"><dt>Returns</dt><dd>Malloc'd NULL-terminated array of malloc'd strings, to be released with <a class="el" href="#a11e2e7d2d2ea5bd9432aedd8ce0b4307" title="Free an array returned by canfigger_config_dirs() or canfigger_data_dirs().">canfigger_free_dirs()</a>, or NULL on failure. The array is empty (its first element NULL) when every entry was skipped.</dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00772">772</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00794">794</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -615,7 +616,7 @@ value</td>
 <div class="line">    <a class="code hl_function" href="#ad2f138abcb4faa2ec7619cca7d2cbfde">canfigger_free_list</a>(&amp;list);</div>
 <div class="line">  }</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00844">844</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00866">866</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -649,7 +650,7 @@ value</td>
 <div class="line">  <span class="comment">// use attr</span></div>
 <div class="line">  <a class="code hl_function" href="#ae6d70f9e366beaa126a989bb2b4457b8">canfigger_free_current_attr_str_advance</a>(node-&gt;attributes, &amp;attr);</div>
 <div class="line">}</div>
-<div class="ttc" id="acanfigger_8h_html_ae6d70f9e366beaa126a989bb2b4457b8"><div class="ttname"><a href="#ae6d70f9e366beaa126a989bb2b4457b8">canfigger_free_current_attr_str_advance</a></div><div class="ttdeci">void canfigger_free_current_attr_str_advance(struct attributes *attributes, char **attr)</div><div class="ttdoc">Free the current attribute string and advance to the next attribute.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00111">canfigger.c:111</a></div></div>
+<div class="ttc" id="acanfigger_8h_html_ae6d70f9e366beaa126a989bb2b4457b8"><div class="ttname"><a href="#ae6d70f9e366beaa126a989bb2b4457b8">canfigger_free_current_attr_str_advance</a></div><div class="ttdeci">void canfigger_free_current_attr_str_advance(struct attributes *attributes, char **attr)</div><div class="ttdoc">Free the current attribute string and advance to the next attribute.</div><div class="ttdef"><b>Definition</b> <a href="canfigger_8c_source.html#l00110">canfigger.c:110</a></div></div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">attributes</td><td>Pointer to the attributes structure of the current node (may be NULL, in which case <code>*attr</code> is set to NULL). </td></tr>
@@ -658,7 +659,7 @@ value</td>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00111">111</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00110">110</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -688,7 +689,7 @@ value</td>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00152">152</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00151">151</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -717,7 +718,7 @@ value</td>
 </dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00783">783</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00805">805</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -745,7 +746,7 @@ value</td>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00193">193</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00192">192</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -781,7 +782,7 @@ value</td>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Head of the linked list, or NULL if the file cannot be opened or read, holds no entries (only blank lines, comments and section headers), or a memory allocation failure occurs. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00340">340</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00362">362</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -825,7 +826,7 @@ value</td>
 <div class="line">    <a class="code hl_function" href="#ad2f138abcb4faa2ec7619cca7d2cbfde">canfigger_free_list</a>(&amp;list);</div>
 <div class="line">  }</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00796">796</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00818">818</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -859,7 +860,7 @@ value</td>
 <dl class="section return"><dt>Returns</dt><dd>Malloc'd path string, or NULL if no usable runtime directory exists or <code class="param">appname</code> is NULL/empty.</dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00642">642</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00664">664</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -890,7 +891,7 @@ value</td>
 <dl class="section return"><dt>Returns</dt><dd>Malloc'd path string, or NULL on failure or if <code class="param">appname</code> is NULL/empty.</dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00631">631</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l00653">653</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>
@@ -910,7 +911,7 @@ value</td>
 </div><div class="memdoc">
 
 <p>Return one of the user's well-known directories. </p>
-<p>On Unix the answer comes from <code>user-dirs.dirs</code> in the config directory, which the desktop session writes and localises - so the desktop directory is <code>~/Desktop</code> on an English system and <code>~/Skrivebord</code> on a Danish one. Never assume the English name. That file is a shell fragment, not a canfigger file, so it is parsed separately: values are double-quoted, a leading <code>$HOME/</code> is expanded, and entries that are neither absolute nor under <code>$HOME</code> are ignored.</p>
+<p>On Unix the answer comes from <code>user-dirs.dirs</code> in the config directory, which the desktop session writes and localises - so the desktop directory is <code>~/Desktop</code> on an English system and <code>~/Skrivebord</code> on a Danish one. Never assume the English name. That file is a shell fragment, not a canfigger file, so it is parsed separately: values are double-quoted, a leading <code>$HOME/</code> is expanded, and entries that are neither absolute nor under <code>$HOME</code> are ignored. If a directory is listed more than once, the last usable entry is returned.</p>
 <p>When the file is missing or the entry is unset - a headless, container or minimal-desktop session, where nothing writes it - the result is <code>$HOME</code>, except for <code>CANFIGGER_USER_DIR_DESKTOP</code> which keeps its historical <code>$HOME/Desktop</code> default. This mirrors the reference <code>xdg-user-dir</code> tool.</p>
 <p>On Windows the equivalent shell folder is returned (Desktop, Documents, Music, Pictures, Videos, Templates, and the public documents folder for <code>CANFIGGER_USER_DIR_PUBLICSHARE</code>). Downloads has no shell-folder ID in the API used here, so <code>CANFIGGER_USER_DIR_DOWNLOAD</code> is always <code>USERPROFILE%\Downloads</code>, even if the user has moved that folder.</p>
 <p>The directory is not created and is not guaranteed to exist.</p>
@@ -924,7 +925,7 @@ value</td>
 <dl class="section return"><dt>Returns</dt><dd>Malloc'd path string, or NULL if <code class="param">which</code> is out of range, <code>$HOME</code> is unset (Unix), the shell folder cannot be found (Windows), or allocation fails.</dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.3.3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l01026">1026</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="canfigger_8c_source.html#l01050">1050</a> of file <a class="el" href="canfigger_8c_source.html">canfigger.c</a>.</p>
 
 </div>
 </div>

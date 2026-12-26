@@ -83,6 +83,12 @@ main(void)
   write_user_dirs("XDG_MUSIC_DIR=$HOME/Music\n");
   check(CANFIGGER_USER_DIR_MUSIC, "/tmp/testhome");
 
+  // The last usable entry wins; unusable ones before or after it are skipped.
+  write_user_dirs("XDG_MUSIC_DIR=\"Music\"\n"
+                  "XDG_MUSIC_DIR=\"/first\"\n"
+                  "XDG_MUSIC_DIR=\"/last\"\n" "XDG_MUSIC_DIR=\"\"\n");
+  check(CANFIGGER_USER_DIR_MUSIC, "/last");
+
   // Out of range.
   assert(canfigger_user_dir((enum canfigger_user_dir) 99) == NULL);
 

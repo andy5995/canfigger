@@ -78,7 +78,8 @@ argument:
   Pictures or Videos. On Unix the paths come from the `user-dirs.dirs` file
   that the desktop writes. The desktop translates these names, so the desktop
   directory is `~/Desktop` on an English system and `~/Skrivebord` on a Danish
-  one. When the file is missing, the result is `$HOME`
+  one. When the file is missing, the result is `$HOME`, or `$HOME/Desktop` for
+  the desktop directory
 - `canfigger_path_join(dir, file)` — joins a directory and filename with
   the platform separator
 

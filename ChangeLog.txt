@@ -1,5 +1,3 @@
-2026-09-04
-
 - canfigger (v0.3.3):
   + Add canfigger_state_dir(): $XDG_STATE_HOME/appname or
     $HOME/.local/state/appname on POSIX; %LOCALAPPDATA%\appname\State on
@@ -27,6 +25,9 @@
     memory ran out
   * bugfix: A '\0' delimiter read past the line buffer; it now means
     "no attributes"
+  * bugfix: Integer overflow when the path given to canfigger_parse_file() was
+    a directory
+  * Only ASCII whitespace is trimmed now, whatever the locale
   * Doxyfile: Exclude tests (remove unused structs from docs)
   * API docs: corrections; struct member docs now appear in the HTML output
 

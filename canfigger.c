@@ -32,7 +32,6 @@ SOFTWARE.
 #endif
 #endif
 
-#include <ctype.h>              // isspace()
 #include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -202,6 +201,15 @@ canfigger_free_list(struct Canfigger **node)
 }
 
 
+/* ASCII whitespace only. isspace() depends on the locale, and where it accepts
+   bytes above 0x7F (0x85, 0xA0) it would cut a UTF-8 character in half. */
+static bool
+is_space(char c)
+{
+  return c == ' ' || (c >= '\t' && c <= '\r');
+}
+
+
 static void
 truncate_whitespace(char *str)
 {
@@ -221,7 +229,7 @@ truncate_whitespace(char *str)
   else
     return;
 
-  while (isspace((unsigned char) *str))
+  while (is_space(*str))
   {
     *str = '\0';
     if (str != pos_0)
@@ -237,7 +245,7 @@ truncate_whitespace(char *str)
 static char *
 grab_str_segment(char *a, char **dest, const int c)
 {
-  /* Spaces and tabs only, not isspace(): attribute iteration calls this with
+  /* Spaces and tabs only, not is_space(): attribute iteration calls this with
      '\n' as the delimiter, and skipping it would swallow an empty attribute
      ("a,,b"). */
   while (*a == ' ' || *a == '\t')
@@ -302,6 +310,20 @@ read_entire_file(const char *filename)
     return NULL;
   }
 
+#ifndef _WIN32
+  /* fopen() can succeed on a directory, and the size reported for one is
+     meaningless (LONG_MAX on some Linux filesystems). */
+  struct stat st;
+  if (fstat(fileno(fp), &st) == 0 && S_ISDIR(st.st_mode))
+  {
+    fprintf(stderr, "canfigger: Failed to open %s: %s\n", filename,
+            strerror(EISDIR));
+    fclose(fp);
+    errno = EISDIR;
+    return NULL;
+  }
+#endif
+
   if (fseek(fp, 0, SEEK_END) != 0 || (file_size = ftell(fp)) < 0
       || fseek(fp, 0, SEEK_SET) != 0)
   {
@@ -310,7 +332,7 @@ read_entire_file(const char *filename)
     goto done;
   }
 
-  buffer = malloc_wrap(file_size + 1);
+  buffer = malloc_wrap((size_t) file_size + 1);
   if (!buffer)
     goto done;
 
@@ -388,7 +410,7 @@ canfigger_parse_file(const char *file, const int delimiter)
     char *line_ptr = tmp_line;
     truncate_whitespace(line_ptr);
 
-    while (isspace((unsigned char) *line_ptr))
+    while (is_space(*line_ptr))
       line_ptr++;
 
     if (*line_ptr == '\0' || *line_ptr == '#' || *line_ptr == '[')
@@ -936,21 +958,23 @@ user_dir_from_file(const char *key)
   char line[1024];
   char *result = NULL;
 
-  while (!result && fgets(line, sizeof line, fp) != NULL)
+  /* Read to the end: as in the shell and xdg-user-dir, the last usable entry
+     wins, and an unusable one is skipped. */
+  while (fgets(line, sizeof line, fp) != NULL)
   {
     char *p = line;
-    while (isspace((unsigned char) *p))
+    while (is_space(*p))
       p++;
     if (strncmp(p, key, keylen) != 0)
       continue;
 
     p += keylen;
-    while (isspace((unsigned char) *p))
+    while (is_space(*p))
       p++;
     if (*p != '=')
       continue;
     p++;
-    while (isspace((unsigned char) *p))
+    while (is_space(*p))
       p++;
     if (*p != '"')
       continue;
@@ -963,21 +987,27 @@ user_dir_from_file(const char *key)
       p += sizeof home_prefix - 1;
     }
     /* Anything neither absolute nor under $HOME is unusable: an entry like
-       "Desktop" would resolve against the current directory. */
+       "Desktop" would resolve against the current directory. This also covers
+       an empty value. */
     else if (*p != '/')
-      break;
+      continue;
 
     size_t prefix = 0;
     if (relative_to_home)
     {
       if (!home || !*home)
-        break;
+        continue;
       prefix = strlen(home) + 1;
     }
 
     char *out = malloc_wrap(prefix + strlen(p) + 1);
     if (!out)
+    {
+      /* Not the earlier entry: this one was meant to replace it. */
+      free(result);
+      result = NULL;
       break;
+    }
     if (relative_to_home)
       snprintf(out, prefix + 1, "%s/", home);
 
@@ -990,13 +1020,7 @@ user_dir_from_file(const char *key)
     }
     *d = '\0';
 
-    /* An empty value (XDG_DESKTOP_DIR="") disables the directory; treat it as
-       absent so the caller gets the $HOME fallback rather than "". */
-    if (*out == '\0')
-    {
-      free(out);
-      break;
-    }
+    free(result);
     result = out;
   }
 

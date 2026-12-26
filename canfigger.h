@@ -25,6 +25,9 @@
  * A @c # starts a comment only at the beginning of a line; there are no inline
  * comments, so @c "key = value # note" has the value @c "value # note".
  *
+ * The file must be text: parsing stops at the first NUL byte, and anything
+ * after it is ignored without an error.
+ *
  * **Typical usage:**
  * @code
  *   struct Canfigger *list = canfigger_parse_file("app.conf", ',');
@@ -498,7 +501,8 @@ extern "C"
  * assume the English name.  That file is a shell fragment, not a
  * canfigger file, so it is parsed separately: values are double-quoted, a
  * leading @c $HOME/ is expanded, and entries that are neither absolute nor
- * under @c $HOME are ignored.
+ * under @c $HOME are ignored.  If a directory is listed more than once, the
+ * last usable entry is returned.
  *
  * When the file is missing or the entry is unset - a headless, container or
  * minimal-desktop session, where nothing writes it - the result is @c $HOME,

@@ -1,3 +1,5 @@
+2026-12-28
+
 - canfigger (v0.3.3):
   + Add canfigger_state_dir(): $XDG_STATE_HOME/appname or
     $HOME/.local/state/appname on POSIX; %LOCALAPPDATA%\appname\State on
@@ -14,21 +16,21 @@
   + Add CANFIGGER_CHECK_VERSION_PATCH(): version check including the patch
     number
   * bugfix: On Windows canfigger_cache_dir() returned the same path as
-    canfigger_data_dir(); it now appends a Cache subdirectory
+    canfigger_data_dir(); it now appends a Cache subdirectory. Existing cache
+    files are not moved
   * bugfix: A relative path in an XDG environment variable is now ignored per
     the spec, rather than resolved against the current directory
-  * bugfix: An empty key, value or attribute copied the rest of the line
+  * bugfix: An empty key, value or attribute is now returned as an empty
+    string; it used to contain the rest of the line
   * A leading tab on a value or attribute is now trimmed, as a space was
-  * bugfix: Use-after-free and frees of uninitialised pointers when memory ran
-    out part-way through parsing a line
-  * bugfix: NULL dereference in canfigger_free_current_attr_str_advance() when
-    memory ran out
+  * bugfix: Use-after-free, NULL dereference and frees of uninitialised
+    pointers when memory ran out
   * bugfix: A '\0' delimiter read past the line buffer; it now means
     "no attributes"
   * bugfix: Integer overflow when the path given to canfigger_parse_file() was
     a directory
   * Only ASCII whitespace is trimmed now, whatever the locale
-  * Doxyfile: Exclude tests (remove unused structs from docs)
+  * The minimum meson version is now 0.52.0
   * API docs: corrections; struct member docs now appear in the HTML output
 
 2026-05-11
